@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Agency — Creative Studio</title>
+  <meta name="description" content="Creative agency delivering brand identity, web design, content production and digital strategy. We build memorable brands & products."/>
+  <meta name="robots" content="index, follow"/>
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Agency — Creative Studio"/>
+  <meta property="og:description" content="Creative agency: branding, web, content, and digital strategy. Build something remarkable with us."/>
+  <meta property="og:image" content="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1200&q=80"/>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0b0f14',
+            panel: '#0f1720',
+            neonStart: '#7C3AED',
+            neonEnd: '#06B6D4',
+            accent: '#FF6B6B'
+          },
+          fontFamily: {
+            sans: ['Inter','sans-serif'],
+            serif: ['Playfair Display','serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom styling for premium feel */
+    :root { --glass: rgba(255,255,255,0.04); --muted: #94a3b8; }
+    html,body { height:100%; background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.06), transparent), linear-gradient(180deg,#020407 0%, #071129 100%); }
+    .hero-blob { background: linear-gradient(90deg,var(--neon1, rgba(124,58,237,0.18)), var(--neon2, rgba(6,182,212,0.12))); border-radius:22px; }
+    .neon-text { background: linear-gradient(90deg, theme(colors.neonStart), theme(colors.neonEnd)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .glass { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); backdrop-filter: blur(6px); }
+    .focus-ring:focus { outline: none; box-shadow: 0 0 0 4px rgba(99,102,241,0.12); border-radius:8px; }
+    .card { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border: 1px solid rgba(255,255,255,0.03); border-radius:12px; }
+    .btn-primary { background: linear-gradient(90deg,#7C3AED,#06B6D4); box-shadow: 0 8px 30px rgba(6,182,212,0.08); }
+    .fade-in { animation: fadeIn .6s ease both; }
+    @keyframes fadeIn { from {opacity:0; transform: translateY(8px)} to {opacity:1; transform: translateY(0)} }
+    /* Lightbox */
+    .lightbox-bg { background: rgba(2,6,23,0.9); backdrop-filter: blur(6px); }
+    /* small screens tweak */
+    @media (max-width:640px) {
+      .hero-blob { padding: 1.25rem; border-radius:12px; }
+    }
+  </style>
+</head>
+<body class="text-slate-200 font-sans antialiased">
+
+  <!-- ===== CONFIG (EDIT THESE) ===== -->
+  <script>
+    window.AGENCY = {
+      COMPANY_NAME: 'ASC Creative Studio',
+      TAGLINE: 'We create brands that inspire.',
+      EMAIL: 'hello@ascstudio.example',
+      WHATSAPP: '6281234567890', // international without plus
+      LOGO: 'https://www.nicepng.com/png/detail/871-8713368_logo-verdant-graphic-studio-png-graphic-design.png',
+      SOCIAL: {
+        instagram: 'https://instagram.com/',
+        linkedin: 'https://linkedin.com/',
+        behance: 'https://behance.net/'
+      }
+    };
+  </script>
+
+  <!-- ===== NAV ===== -->
+  <header class="sticky top-0 z-50 glass border-b border-white/6">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img id="logo" src="" alt="logo" class="w-12 h-12 rounded-md object-cover shadow-sm">
+        <div>
+          <div id="company" class="font-serif text-lg font-semibold">Agency</div>
+          <div class="text-xs text-slate-400">Creative Studio</div>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#services" class="hover:text-white transition">Services</a>
+        <a href="#works" class="hover:text-white transition">Works</a>
+        <a href="#process" class="hover:text-white transition">Process</a>
+        <a href="#clients" class="hover:text-white transition">Clients</a>
+        <a href="#contact" class="hover:text-white transition">Contact</a>
+        <button id="btnContactTop" class="btn-primary text-black px-4 py-2 rounded-md ml-4 font-semibold">Start Project</button>
+      </nav>
+
+      <div class="md:hidden">
+        <button id="mobileBtn" class="p-2 glass"><i class="fas fa-bars text-lg"></i></button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden px-6 pb-4">
+      <a href="#services" class="block py-2">Services</a>
+      <a href="#works" class="block py-2">Works</a>
+      <a href="#process" class="block py-2">Process</a>
+      <a href="#clients" class="block py-2">Clients</a>
+      <a href="#contact" class="block py-2">Contact</a>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-8 items-center">
+    <div class="fade-in">
+      <div class="inline-block px-3 py-1 text-xs rounded-full bg-white/5 text-slate-300">Premium Creative Agency</div>
+      <h1 class="mt-6 text-4xl md:text-5xl font-serif font-bold leading-tight">
+        <span class="neon-text">We craft brands</span><br/>
+        that people remember.
+      </h1>
+      <p class="mt-4 text-slate-300 max-w-lg">Strategy, brand identity, product UI, and content production. We help ambitious teams find voice, visuals and traction.</p>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="#contact" class="btn-primary px-5 py-3 rounded-md font-semibold text-black inline-flex items-center gap-3">
+          <i class="fas fa-rocket"></i> Start Project
+        </a>
+        <a href="#works" class="border border-white/6 px-5 py-3 rounded-md text-slate-200 inline-flex items-center gap-3">View Portfolio</a>
+        <a id="ctaWhats" class="ml-2 inline-flex items-center gap-2 text-slate-300 hover:text-white" href="#">
+          <i class="fab fa-whatsapp text-green-400"></i> Chat WhatsApp
+        </a>
+      </div>
+
+      <div class="mt-8 grid grid-cols-3 gap-3 text-xs text-slate-400">
+        <div class="glass p-3 rounded-md text-center">
+          <div class="font-semibold text-white">250+</div>
+          <div>Projects</div>
+        </div>
+        <div class="glass p-3 rounded-md text-center">
+          <div class="font-semibold text-white">120</div>
+          <div>Brands</div>
+        </div>
+        <div class="glass p-3 rounded-md text-center">
+          <div class="font-semibold text-white">10</div>
+          <div>Countries</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fade-in hidden md:block">
+      <div class="hero-blob p-6 rounded-2xl">
+        <div class="grid grid-cols-2 gap-4">
+          <div class="rounded overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=900&q=80" class="w-full h-40 object-cover" loading="lazy" alt="">
+          </div>
+          <div class="rounded overflow-hidden">
+            <img src="https://baymard-assets-cdn.imgix.net/research/media_files/attachments/110684/original/research-media-file-6390d779942468de383f889a6dcb7aa6.jpg?auto=format&dpr=2&fit=max&q=50&w=880" class="w-full h-40 object-cover sepia" loading="lazy" alt="">
+          </div>
+          <div class="rounded overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1496318447583-f524534e9ce1?auto=format&fit=crop&w=900&q=80" class="w-full h-40 object-cover" loading="lazy" alt="">
+          </div>
+          <div class="rounded overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1487014679447-9f8336841d58?auto=format&fit=crop&w=900&q=80" class="w-full h-40 object-cover" loading="lazy" alt="">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section id="services" class="max-w-7xl mx-auto px-6 py-12">
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="card p-6 fade-in">
+        <div class="flex items-center gap-3">
+          <div class="p-3 rounded-md bg-gradient-to-tr from-indigo-600 to-cyan-400 text-white"><i class="fas fa-paint-brush"></i></div>
+          <div>
+            <h4 class="font-semibold">Branding & Identity</h4>
+            <p class="micro text-slate-400 mt-1">Logo, tone of voice, visual systems and brand books.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card p-6 fade-in">
+        <div class="flex items-center gap-3">
+          <div class="p-3 rounded-md bg-gradient-to-tr from-pink-500 to-yellow-400 text-white"><i class="fas fa-laptop-code"></i></div>
+          <div>
+            <h4 class="font-semibold">Product & Web</h4>
+            <p class="micro text-slate-400 mt-1">UI/UX, responsive development, performance & SEO-ready builds.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card p-6 fade-in">
+        <div class="flex items-center gap-3">
+          <div class="p-3 rounded-md bg-gradient-to-tr from-green-400 to-emerald-500 text-white"><i class="fas fa-video"></i></div>
+          <div>
+            <h4 class="font-semibold">Content Production</h4>
+            <p class="micro text-slate-400 mt-1">Photography, short-form video, copywriting & campaign creative.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WORKS / PORTFOLIO ===== -->
+  <section id="works" class="max-w-7xl mx-auto px-6 py-12">
+    <div class="flex items-center justify-between">
+      <h3 class="text-2xl font-serif font-bold">Selected Works</h3>
+      <a href="#" class="text-sm text-slate-400">View all on Behance</a>
+    </div>
+
+    <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- project cards -->
+      <article class="group card overflow-hidden cursor-pointer" data-full="https://images.unsplash.com/photo-1496318447583-f524534e9ce1?auto=format&fit=crop&w=1600&q=80" data-title="Brand Identity • Urban Coffee">
+        <img src="https://images.unsplash.com/photo-1496318447583-f524534e9ce1?auto=format&fit=crop&w=900&q=80" class="w-full h-56 object-cover group-hover:scale-105 transition" loading="lazy" alt="">
+        <div class="p-4">
+          <div class="text-xs text-slate-400">Branding • 2024</div>
+          <h4 class="mt-2 font-semibold">Urban Coffee — Brand Identity</h4>
+          <p class="micro text-slate-400 mt-2">Rebrand & packaging system for cafe chain.</p>
+        </div>
+      </article>
+
+      <article class="group card overflow-hidden cursor-pointer" data-full="https://images.unsplash.com/photo-1500631195312-9b9b27b0bba3?auto=format&fit=crop&w=1600&q=80" data-title="Product UX • Fintech App">
+        <img src="https://baymard-assets-cdn.imgix.net/research/media_files/attachments/110684/original/research-media-file-6390d779942468de383f889a6dcb7aa6.jpg?auto=format&dpr=2&fit=max&q=50&w=880" class="w-full h-56 object-cover" loading="lazy" alt="">
+        <div class="p-4">
+          <div class="text-xs text-slate-400">Product • 2024</div>
+          <h4 class="mt-2 font-semibold">FlowPay — Product UX</h4>
+          <p class="micro text-slate-400 mt-2">Mobile-first UX & onboarding flows.</p>
+        </div>
+      </article>
+
+      <article class="group card overflow-hidden cursor-pointer" data-full="https://images.unsplash.com/photo-1487014679447-9f8336841d58?auto=format&fit=crop&w=1600&q=80" data-title="Campaign • Travel Film">
+        <img src="https://images.unsplash.com/photo-1487014679447-9f8336841d58?auto=format&fit=crop&w=900&q=80" class="w-full h-56 object-cover" loading="lazy" alt="">
+        <div class="p-4">
+          <div class="text-xs text-slate-400">Campaign • 2023</div>
+          <h4 class="mt-2 font-semibold">Wild Trails — Campaign Film</h4>
+          <p class="micro text-slate-400 mt-2">Short film & social strategy for launch.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal for Works -->
+  <div id="lightbox" class="fixed inset-0 hidden items-center justify-center z-50 lightbox-bg p-6">
+    <div class="max-w-5xl w-full bg-panel rounded-lg overflow-hidden">
+      <button id="lbClose" class="absolute right-6 top-6 text-white p-2"><i class="fas fa-times"></i></button>
+      <img id="lbImg" src="" class="w-full h-[60vh] object-contain bg-black" alt="">
+      <div id="lbTitle" class="p-4 text-slate-200"></div>
+    </div>
+  </div>
+
+  <!-- ===== PROCESS ===== -->
+  <section id="process" class="max-w-7xl mx-auto px-6 py-12">
+    <h3 class="text-2xl font-serif font-bold">How we work</h3>
+    <div class="mt-6 grid md:grid-cols-4 gap-6 text-sm">
+      <div class="card p-4 text-center">
+        <div class="text-xl font-semibold">01</div>
+        <div class="mt-2 font-semibold">Discover</div>
+        <p class="micro text-slate-400 mt-2">Research & brief to understand business goals.</p>
+      </div>
+      <div class="card p-4 text-center">
+        <div class="text-xl font-semibold">02</div>
+        <div class="mt-2 font-semibold">Strategize</div>
+        <p class="micro text-slate-400 mt-2">Positioning, roadmap & KPI setup.</p>
+      </div>
+      <div class="card p-4 text-center">
+        <div class="text-xl font-semibold">03</div>
+        <div class="mt-2 font-semibold">Create</div>
+        <p class="micro text-slate-400 mt-2">Design, content, and engineering execution.</p>
+      </div>
+      <div class="card p-4 text-center">
+        <div class="text-xl font-semibold">04</div>
+        <div class="mt-2 font-semibold">Grow</div>
+        <p class="micro text-slate-400 mt-2">Launch, analyze and scale performance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CLIENTS & TESTIMONIALS ===== -->
+  <section id="clients" class="max-w-7xl mx-auto px-6 py-12">
+    <h3 class="text-2xl font-serif font-bold">Clients & Testimonials</h3>
+    <div class="mt-6 flex gap-6 items-center flex-wrap">
+      <img src="https://via.placeholder.com/120x40?text=ClientA" alt="" class="opacity-70">
+      <img src="https://via.placeholder.com/120x40?text=ClientB" alt="" class="opacity-70">
+      <img src="https://via.placeholder.com/120x40?text=ClientC" alt="" class="opacity-70">
+    </div>
+
+    <div class="mt-6 grid md:grid-cols-2 gap-6">
+      <blockquote class="p-6 card italic">"They redesigned our entire product and lifted conversion +28% in 3 months." <div class="mt-3 text-sm font-semibold">— Sarah, CEO</div></blockquote>
+      <blockquote class="p-6 card italic">"Fast, strategic, and great visual language — recommended." <div class="mt-3 text-sm font-semibold">— Marco, CMO</div></blockquote>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="max-w-7xl mx-auto px-6 py-12">
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="card p-6">
+        <h3 class="text-xl font-serif font-bold">Start your project</h3>
+        <p class="micro text-slate-400 mt-2">Tell us briefly about your product or campaign. We'll respond within 24 hours.</p>
+
+        <form id="contactForm" class="mt-4 space-y-3">
+          <div>
+            <label class="text-sm text-slate-300">Full name</label>
+            <input id="cfName" class="w-full mt-1 p-3 bg-transparent border border-white/6 rounded focus-ring" placeholder="Your name" required>
+          </div>
+          <div>
+            <label class="text-sm text-slate-300">Email</label>
+            <input id="cfEmail" type="email" class="w-full mt-1 p-3 bg-transparent border border-white/6 rounded focus-ring" placeholder="you@company.com" required>
+          </div>
+          <div>
+            <label class="text-sm text-slate-300">Project brief (short)</label>
+            <textarea id="cfBrief" rows="4" class="w-full mt-1 p-3 bg-transparent border border-white/6 rounded focus-ring" placeholder="One paragraph about your goals"></textarea>
+          </div>
+
+          <div class="flex gap-3">
+            <button id="btnSend" type="button" class="btn-primary px-4 py-3 rounded-md font-semibold">Send & Chat</button>
+            <button id="btnDownloadBrief" type="button" class="border px-4 py-3 rounded-md">Download brief</button>
+          </div>
+        </form>
+      </div>
+
+      <aside class="p-6">
+        <h4 class="font-semibold">Contact</h4>
+        <div class="mt-3 micro text-slate-400" id="officeInfo"></div>
+        <div class="mt-6">
+          <a id="waQuick" class="inline-flex items-center gap-2 bg-[#25D366] text-black px-4 py-2 rounded-md"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+          <a id="emailQuick" class="inline-flex items-center gap-2 ml-3 border px-4 py-2 rounded-md"><i class="fas fa-envelope"></i> Email</a>
+        </div>
+        <div class="mt-8">
+          <h5 class="font-semibold">Office</h5>
+          <p class="micro text-slate-400 mt-2">Jakarta, Indonesia • Mon–Fri 09:00–18:00</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="mt-12 border-t border-white/6 py-6 text-center micro text-slate-400">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-3">
+      <div>© <span id="yr"></span> <span id="cn"></span>. All rights reserved.</div>
+      <div class="flex items-center gap-4">
+        <a id="linkIG" href="#" class="hover:text-white"><i class="fab fa-instagram"></i></a>
+        <a id="linkLI" href="#" class="hover:text-white"><i class="fab fa-linkedin"></i></a>
+        <a id="linkBH" href="#" class="hover:text-white"><i class="fab fa-behance"></i></a>
+      </div>
+      <div class="text-xs text-slate-500">
+        Developed by <a href="https://mhteams.my.id" target="_blank" class="hover:text-white">MHTeams</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Organization Schema -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Organization",
+    "name":"ASC Creative Studio",
+    "url":"https://asc-studio.example",
+    "logo":"https://asc-studio.example/logo.png",
+    "contactPoint":[{"@type":"ContactPoint","telephone":"+6281234567890","contactType":"customer service"}]
+  }
+  </script>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    // Populate config
+    const C = window.AGENCY;
+    document.getElementById('logo').src = C.LOGO;
+    document.getElementById('company').textContent = C.COMPANY_NAME;
+    document.getElementById('cn').textContent = C.COMPANY_NAME;
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    document.getElementById('officeInfo').innerHTML = `${C.EMAIL}<br/>WhatsApp: +${C.WHATSAPP}`;
+
+    // Social links
+    document.getElementById('linkIG').href = C.SOCIAL.instagram;
+    document.getElementById('linkLI').href = C.SOCIAL.linkedin;
+    document.getElementById('linkBH').href = C.SOCIAL.behance;
+    document.getElementById('emailQuick').href = `mailto:${C.EMAIL}`;
+
+    // Mobile menu
+    document.getElementById('mobileBtn').addEventListener('click', ()=> {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    // Lightbox (works)
+    document.querySelectorAll('article[data-full]').forEach(card=>{
+      card.addEventListener('click', ()=>{
+        const img = card.getAttribute('data-full');
+        const title = card.getAttribute('data-title') || '';
+        document.getElementById('lbImg').src = img;
+        document.getElementById('lbTitle').textContent = title;
+        document.getElementById('lightbox').classList.remove('hidden');
+        document.getElementById('lightbox').classList.add('flex');
+      });
+    });
+    document.getElementById('lbClose').addEventListener('click', ()=> {
+      document.getElementById('lightbox').classList.add('hidden');
+      document.getElementById('lbImg').src = '';
+    });
+
+    // WhatsApp CTA
+    document.getElementById('ctaWhats').addEventListener('click',(e)=>{
+      e.preventDefault();
+      const msg = `Hello ${C.COMPANY_NAME}, I'm interested in starting a project.`;
+      window.open(`https://wa.me/${C.WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
+    });
+    document.getElementById('waQuick').addEventListener('click',(e)=>{
+      e.preventDefault();
+      window.open(`https://wa.me/${C.WHATSAPP}?text=${encodeURIComponent('Hi, I want to discuss a project.')}`, '_blank');
+    });
+
+    // Contact form: build message & open WhatsApp; also allow download brief
+    function buildBrief(){
+      const name = document.getElementById('cfName').value.trim();
+      const email = document.getElementById('cfEmail').value.trim();
+      const brief = document.getElementById('cfBrief').value.trim();
+      if(!name || !email) { alert('Please enter name & email'); return null; }
+      return `Project Brief\n\nName: ${name}\nEmail: ${email}\n\nBrief:\n${brief || '-'}\n\n-- Sent via ${C.COMPANY_NAME}`;
+    }
+    document.getElementById('btnSend').addEventListener('click', ()=>{
+      const txt = buildBrief();
+      if(!txt) return;
+      const wa = `https://wa.me/${C.WHATSAPP}?text=${encodeURIComponent(txt)}`;
+      window.open(wa, '_blank');
+    });
+    document.getElementById('btnDownloadBrief').addEventListener('click', ()=>{
+      const txt = buildBrief();
+      if(!txt) return;
+      const blob = new Blob([txt], {type:'text/plain'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `brief_${(document.getElementById('cfName').value||'client').replace(/\s+/g,'_')}.txt`;
+      document.body.appendChild(a);
+      a.click(); a.remove(); URL.revokeObjectURL(a.href);
+    });
+
+    // quick top Start Project -> scroll to contact
+    document.getElementById('btnContactTop').addEventListener('click', ()=> {
+      document.querySelector('#contact').scrollIntoView({behavior:'smooth', block:'start'});
+      setTimeout(()=> document.getElementById('cfName').focus(), 600);
+    });
+
+    // Accessibility: close lightbox on ESC
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape' && !document.getElementById('lightbox').classList.contains('hidden')){
+        document.getElementById('lbClose').click();
+      }
+    });
+
+    // small UX: lazy images attribute
+    document.querySelectorAll('img').forEach(img => { if(!img.hasAttribute('loading')) img.setAttribute('loading','lazy'); });
+  </script>
+</body>
+</html>
